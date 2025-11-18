@@ -1,0 +1,47 @@
+type Query {
+    client(id: ID!): Client
+    document(clientId: ID!): [Document]
+    relative(clientId: ID!): [Relative]
+}
+
+type Client {
+    id: ID!
+    name: String
+    age: Int
+}
+
+type Document {
+    id: ID!
+    type: String
+    number: String
+    issueDate: String
+    expiryDate: String
+}
+
+type Relative {
+    id: ID!
+    relationType: String
+    name: String
+    age: Int
+}
+
+query {
+    client(id: 1) {
+        id
+        name
+    }
+
+    document(clientId: 1) {
+        id
+        type
+        number
+        issueDate
+        expiryDate
+    }
+
+    relative(clientId: 1) {
+        id
+        name
+        age
+    }
+}
